@@ -1,0 +1,245 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "background": "#FEF5ED",
+          "foreground": "#011627",
+          "leading_diamond": "",
+          "options": {
+            "macos": "\uf179 ",
+            "ubuntu": "\uf31b ",
+            "windows": "\ue62a "
+          },
+          "style": "diamond",
+          "template": " {{ if .WSL }}WSL at {{ end }}{{.Icon}} ",
+          "trailing_diamond": "\u2009",
+          "type": "os"
+        },
+        {
+          "background": "#3498DB",
+          "foreground": "#ffffff",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": " \uf489 {{ .Name }} ",
+          "trailing_diamond": "\u2009",
+          "type": "shell"
+        },
+        {
+          "background": "#516BEB",
+          "foreground": "#ffffff",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": " \ue266 MEM: {{ round .PhysicalPercentUsed .Precision }}% | {{ (div ((sub .PhysicalTotalMemory .PhysicalAvailableMemory)|float64) 1073741824.0) }}/{{ (div .PhysicalTotalMemory 1073741824.0) }}GB ",
+          "trailing_diamond": "\u2009",
+          "type": "sysinfo"
+        },
+        {
+          "background": "#575656",
+          "foreground": "#d6deeb",
+          "leading_diamond": "",
+          "options": {
+            "style": "roundrock",
+            "threshold": 0
+          },
+          "style": "diamond",
+          "template": " {{ .FormattedMs }} ",
+          "trailing_diamond": "",
+          "type": "executiontime"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "background": "#17D7A0",
+          "foreground": "#011627",
+          "leading_diamond": "",
+          "options": {
+            "branch_icon": "\ue725 ",
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          },
+          "style": "diamond",
+          "template": " {{ if contains .UpstreamURL \"github\" }}\ueba1{{ else if contains .UpstreamURL \"gitlab\" }}\uf296{{ else }}{{ .UpstreamIcon }}{{ end }} {{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }} ",
+          "trailing_diamond": "",
+          "type": "git"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "style": "plain",
+          "template": "\u256d\u2500\u2009",
+          "type": "text"
+        },
+        {
+          "background": "#575656",
+          "foreground": "#d6deeb",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": " {{ .UserName }}@{{ .HostName }} ",
+          "trailing_diamond": "\u2009",
+          "type": "session"
+        },
+        {
+          "background": "#3498DB",
+          "foreground": "#ffffff",
+          "leading_diamond": "",
+          "options": {
+            "time_format": "15:04"
+          },
+          "style": "diamond",
+          "template": " \uf43a {{ .CurrentDate | date .Format }} ",
+          "trailing_diamond": "\u2009",
+          "type": "time"
+        },
+        {
+          "background": "#ffffff",
+          "foreground": "#2D2D2D",
+          "background_templates": [
+            "{{ if eq .Path \"/\" }}#C0392B{{ end }}",
+            "{{ if eq .Path .Env.HOME }}#27AE60{{ end }}"
+          ],
+          "foreground_templates": [
+            "{{ if eq .Path \"/\" }}#ffffff{{ end }}",
+            "{{ if eq .Path .Env.HOME }}#ffffff{{ end }}"
+          ],
+          "leading_diamond": "",
+          "options": {
+            "folder_icon": "\uf07b",
+            "folder_separator_icon": " <#aaaaaa>\uf054</> ",
+            "home_icon": "\ueb06",
+            "max_depth": 4,
+            "style": "agnoster_short"
+          },
+          "style": "diamond",
+          "template": " {{ if eq .Path \"/\" }}\uf07c{{ else if eq .Path .Env.HOME }}\uf7db home{{ else }}{{ .Path }}{{ end }} ",
+          "trailing_diamond": "",
+          "type": "path"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "type": "node",
+          "style": "plain",
+          "foreground": "#6CA35E",
+          "template": "\ue718 {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }} "
+        },
+        {
+          "type": "python",
+          "style": "plain",
+          "foreground": "#FFD43B",
+          "template": "\ue235 {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}({{ .Venv }}) {{ end }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "java",
+          "style": "plain",
+          "foreground": "#EC2729",
+          "template": "\ue256 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "go",
+          "style": "plain",
+          "foreground": "#00ADD8",
+          "template": "\ue626 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "rust",
+          "style": "plain",
+          "foreground": "#DEA584",
+          "template": "\ue7a8 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "dotnet",
+          "style": "plain",
+          "foreground": "#512BD4",
+          "template": "\ue77f {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "php",
+          "style": "plain",
+          "foreground": "#787CB5",
+          "template": "\ue608 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "ruby",
+          "style": "plain",
+          "foreground": "#CC342D",
+          "template": "\ue791 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "lua",
+          "style": "plain",
+          "foreground": "#000080",
+          "template": "\ue620 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "kotlin",
+          "style": "plain",
+          "foreground": "#7F52FF",
+          "template": "\ue634 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "swift",
+          "style": "plain",
+          "foreground": "#F05138",
+          "template": "\ue755 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "angular",
+          "style": "plain",
+          "foreground": "#DD0031",
+          "template": "\ue753 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        },
+        {
+          "type": "react",
+          "style": "plain",
+          "foreground": "#61DAFB",
+          "template": "\ue7ba {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "options": {
+            "always_enabled": true
+          },
+          "style": "plain",
+          "template": "\u2570\u2500",
+          "type": "status"
+        },
+        {
+          "style": "plain",
+          "template": "[{{ if .Root }} # {{ else }} $ {{ end }}] ",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "console_title_template": "{{ .Folder }}",
+  "transient_prompt": {
+    "background": "transparent",
+    "foreground": "#FEF5ED",
+    "template": "\ue285 "
+  },
+  "version": 4
+}

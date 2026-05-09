@@ -1,0 +1,86 @@
+{
+  "$help": "https://aka.ms/terminal-documentation",
+  "$schema": "https://aka.ms/terminal-profiles-schema",
+  "actions": [],
+  "alwaysShowNotificationIcon": false,
+  "copyFormatting": "none",
+  "copyOnSelect": false,
+  "defaultProfile": "{e7a4689e-c385-4725-94eb-f49f24872fd5}",
+  "initialRows": 25,
+  "initialCols": 120,
+  "keybindings": [
+    {
+      "id": "Terminal.CopyToClipboard",
+      "keys": "ctrl+c"
+    },
+    {
+      "id": "Terminal.PasteFromClipboard",
+      "keys": "ctrl+v"
+    },
+    {
+      "id": "Terminal.DuplicatePaneAuto",
+      "keys": "alt+shift+d"
+    }
+  ],
+  "newTabMenu": [
+    {
+      "type": "remainingProfiles"
+    }
+  ],
+  "newTabPosition": "afterCurrentTab",
+  "profiles": {
+    "defaults": {},
+    "list": [
+      {
+        "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+        "hidden": false,
+        "name": "Windows PowerShell"
+      },
+      {
+        "commandline": "%SystemRoot%\\System32\\cmd.exe",
+        "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+        "hidden": false,
+        "name": "Command Prompt"
+      },
+      {
+        "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
+        "hidden": false,
+        "name": "Azure Cloud Shell",
+        "source": "Windows.Terminal.Azure"
+      },
+      {
+        "guid": "{2ece5bfe-50ed-5f3a-ab87-5cd4baafed2b}",
+        "hidden": false,
+        "name": "Git Bash",
+        "source": "Git"
+      },
+      {
+        "bellStyle": ["audible", "window", "taskbar"],
+        "colorScheme": "Dark+",
+        "commandline": "\"C:/Program Files/Git/bin/bash.exe\" -i -l",
+        "cursorShape": "vintage",
+        "elevate": true,
+        "experimental.rainbowSuggestions": true,
+        "experimental.retroTerminalEffect": false,
+        "font": {
+          "face": "Hurmit Nerd Font",
+          "size": 12
+        },
+        "guid": "{e7a4689e-c385-4725-94eb-f49f24872fd5}",
+        "hidden": false,
+        "icon": "C:/Program Files/Git/mingw64/share/git/git-for-windows.ico",
+        "name": "Lindow",
+        "padding": "10",
+        "rightClickContextMenu": true,
+        "showMarksOnScrollbar": true,
+        "startingDirectory": "Drive:\\Some\\Directory",
+        "useAcrylic": true
+      }
+    ]
+  },
+  "schemes": [],
+  "tabSwitcherMode": "inOrder",
+  "tabWidthMode": "equal",
+  "themes": []
+}
